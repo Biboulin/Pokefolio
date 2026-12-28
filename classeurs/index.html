@@ -306,6 +306,41 @@ body.in-binder .scrim,html[data-theme=dark] .scrim{opacity:0}
 .mediarow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-6px 0 18px}
 .mediarow .btn{height:44px;font-size:14px;border-radius:13px}
 
+/* plan d'investissement */
+.plcard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:18px;padding:16px;margin:-8px 0 26px;box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
+.plcard:active{transform:scale(.985)}
+.plcard .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.plcard .l2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:5px}
+.plcard .l2 b{font-weight:600;font-size:16px}
+.plcard .l2 strong{font-family:var(--display);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet .plhead h3{margin:4px 0}
+.plnow{background:var(--field);border-radius:20px;padding:18px;margin-bottom:12px}
+.plnow small{font-size:13px;font-weight:600;color:var(--muted)}
+.plnow h4{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;margin:4px 0 8px;line-height:1.2}
+.plnow p{margin:0;font-size:15px;line-height:1.45}
+.plnums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.plnums span{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.plnums b{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.plnow .plnote{margin-top:12px;font-size:13.5px}
+.plsec{font-size:16px;font-weight:700;margin:28px 0 10px}
+.plgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.plm{position:relative;aspect-ratio:63/80;border-radius:9px;background:var(--field);padding:9px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;color:var(--muted);line-height:1.2;transition:transform .2s var(--spring)}
+.plm:active{transform:scale(.95)}
+.plm b{font-size:13.5px;color:var(--ink);font-weight:700;text-transform:capitalize}
+.plm em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.plm.now{box-shadow:0 0 0 2.5px var(--gold)}
+.plm.done{background:var(--ink);color:var(--on-ink)}.plm.done b{color:var(--on-ink)}
+.plm.kept{box-shadow:0 0 0 1.5px var(--up) inset}.plm.kept em{color:var(--up)}
+.plm.kept.now{box-shadow:0 0 0 1.5px var(--up) inset,0 0 0 2.5px var(--gold)}
+.plrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plrow span{min-width:0}.plrow b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis}
+.plrow small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.plrow strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+a.plrow{color:inherit;text-decoration:none}a.plrow svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.plrules{margin:0;padding-left:20px;font-size:15px;line-height:1.45}.plrules li{margin-bottom:9px}
+.plnote{font-size:13.5px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+
 /* wishlist */
 .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
 .wcard{text-align:left}
@@ -445,9 +480,15 @@ darkMQ.addEventListener?.('change', applyTheme);
 applyTheme();
 
 /* ---------- Store ---------- */
+const PLAN0 = () => ({start:'2027-01', budgets:[{from:'2027-01', v:400}], buys:[], kept:[]});
+function fixPlan(){
+  const p = S.plan;
+  if (!p || typeof p !== 'object' || !/^\d{4}-\d{2}$/.test(p.start) || !Array.isArray(p.budgets) || !p.budgets.length) S.plan = PLAN0();
+  S.plan.buys = S.plan.buys || []; S.plan.kept = S.plan.kept || [];
+}
 const KEY = 'pokefolio.v1';
 function seed(){ return {v:1, binders:[{id:uid(), name:'Ma collection', color:'cobalt', kind:'collection', slots:[]}], wishlist:[], graded:[], sealed:[]}; }
-const fixState = () => { S.graded = S.graded || []; S.sealed = S.sealed || []; S.wishlist = S.wishlist || []; };
+const fixState = () => { S.graded = S.graded || []; S.sealed = S.sealed || []; S.wishlist = S.wishlist || []; fixPlan(); };
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { S = seed(); }
 fixState();
@@ -723,6 +764,7 @@ function renderHome(){
   $('#home').innerHTML = `
     <div class="top"><h1>Classeurs</h1><div class="topbtns"><button class="icon-btn" id="find" aria-label="Chercher dans mes cartes">${I.search}</button><button class="icon-btn" id="settings" aria-label="Réglages">${I.gear}</button></div></div>
     <p class="summary">${n ? `<strong>${n} carte${n > 1 ? 's' : ''}</strong> dans ${S.binders.length} classeur${S.binders.length > 1 ? 's' : ''}${val ? `<br>Valeur estimée <strong>${eur(val)}</strong> ${deltaHtml(buy, priced)}` : ''}` : 'Ton premier classeur t’attend. Ajoute une carte avec le bouton jaune.'}${(() => { const g = sumUp(S.graded || []).val, x = sumUp(S.sealed || []).val; return g || x ? `<br>Avec gradées et scellé <strong>${eur(val + g + x)}</strong>` : ''; })()}</p>
+    ${planCardHtml()}
     <div class="shelf">${covers}
       <button class="binder" id="newBinder"><span class="cover new"><span>${I.plus}Nouveau classeur</span></span><span class="bmeta">&nbsp;</span></button>
     </div>`;
@@ -730,6 +772,7 @@ function renderHome(){
   $('#newBinder').onclick = () => editBinder();
   $('#settings').onclick = openSettings;
   $('#find').onclick = openFind;
+  $('#planCard').onclick = openPlan;
 }
 
 /* ---------- Binder edit ---------- */
@@ -1610,6 +1653,100 @@ function sealedForm(x){
   };
 }
 
+/* =====================================================================
+   PLAN D'INVESTISSEMENT
+   Cycle de 2 mois. Mois « moderne » : 60 % pour une carte, 30 % gardés pour
+   le mois suivant, 10 % de réserve. Mois « vintage » : budget + 30 % gardés.
+   ===================================================================== */
+const PTYPES = {
+  moderne:{short:'Moderne', title:'Une illustration rare moderne', txt:'En français, avec un Pokémon très demandé : Dracaufeu, Évoli et ses évolutions, Mew, Pikachu. En loose Near Mint, ou gradée si l’écart de prix est faible.'},
+  vintage:{short:'Wizards', title:'Une holo Wizards gradée', txt:'Édition 1 en français, notée PSA 8 ou PCA 9 : Set de Base, Jungle, Fossile ou Team Rocket.'},
+  frais:{short:'Frais', title:'Gradation, protections'},
+};
+const PLAN_REFS = [
+  {n:'Holo Wizards FR, PSA 8', s:'Médiane de 23 ventes eBay. Un quart à 384 € ou moins', p:500, q:'pokemon wizards holo edition 1 psa 8 fr'},
+  {n:'Dracaufeu-ex 199, 151', s:'En loose. En PSA 9 : environ 328 €', p:338, q:'dracaufeu ex 199/165 151 fr'},
+  {n:'Dracaufeu-ex 234, Destinées de Paldea', s:'En loose', p:241, q:'dracaufeu ex 234 destinées de paldea fr'},
+  {n:'Dracaufeu-ex 223, Flammes Obsidiennes', s:'En loose', p:74, q:'dracaufeu ex 223 flammes obsidiennes fr'},
+];
+const mIdx = m => +m.slice(0, 4) * 12 + +m.slice(5) - 1;
+const mKey = i => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`;
+const mName = (m, o={month:'long', year:'numeric'}) => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString('fr-FR', o);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const today = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+const planNow = () => mKey(Math.max(today(), mIdx(S.plan.start)));
+const budgetAt = m => S.plan.budgets.reduce((v, b) => b.from <= m ? b.v : v, S.plan.budgets[0].v);
+const planType = m => (mIdx(m) - mIdx(S.plan.start)) % 2 ? 'vintage' : 'moderne';
+const planTarget = m => Math.round(planType(m) === 'moderne' ? budgetAt(m) * .6 : budgetAt(m) + budgetAt(mKey(mIdx(m) - 1)) * .3);
+const spentIn = m => S.plan.buys.filter(b => b.m === m).reduce((a, b) => a + b.amount, 0);
+function planPot(){
+  let t = 0; for (let i = mIdx(S.plan.start), e = mIdx(planNow()); i <= e; i++) t += budgetAt(mKey(i));
+  return t - S.plan.buys.reduce((a, b) => a + b.amount, 0);
+}
+function planCardHtml(){
+  const m = planNow(), before = today() < mIdx(S.plan.start), sp = spentIn(m), kept = S.plan.kept.includes(m);
+  return `<button class="plcard" id="planCard">
+    <span class="l1"><span>Plan d’investissement</span><span>${before ? 'Dès ' : ''}${esc(mName(m, {month:'long'}))}</span></span>
+    <span class="l2"><b>${sp ? 'Achat du mois noté' : kept ? 'Mis de côté ce mois-ci' : PTYPES[planType(m)].title}</b><strong>${eur(sp || planTarget(m))}</strong></span></button>`;
+}
+function openPlan(){
+  const w = openSheet(`<div class="plhead"><h3>Mon plan</h3><button class="icon-btn" id="plx" aria-label="Fermer">${I.x}</button></div><div class="results" id="plbody"></div>`, {full:true, onClose:renderHome});
+  $('#plx', w).onclick = () => closeSheet(w);
+  const draw = () => {
+    const P = S.plan, m = planNow(), ty = planType(m), T = PTYPES[ty], bud = budgetAt(m), pot = planPot(), kept = P.kept.includes(m), sp = spentIn(m);
+    const s0 = mIdx(P.start), base = s0 + Math.floor((mIdx(m) - s0) / 12) * 12;
+    const months = Array.from({length:12}, (_, i) => mKey(base + i));
+    const buys = [...P.buys].sort((a, b) => b.m.localeCompare(a.m) || b.added - a.added);
+    $('#plbody', w).innerHTML = `
+      <div class="plnow"><small>${cap(esc(mName(m)))}</small><h4>${T.title}</h4><p>${T.txt}</p>
+        <div class="plnums"><div><span>À viser</span><b>${eur(planTarget(m))}</b></div><div><span>Cagnotte</span><b>${eur(pot)}</b></div></div>
+        <p class="plnote">${ty === 'moderne' ? `Sur ${eur(bud)} : garde ${eur(Math.round(bud * .3))} pour la carte Wizards du mois prochain et ${eur(Math.round(bud * .1))} en réserve pour les frais.` : 'Ton budget du mois, plus ce que tu as gardé le mois dernier.'}</p></div>
+      <div class="actions"><button class="btn" id="plbuy">${I.plus}Noter un achat</button>
+        ${sp ? '' : `<button class="btn ghost" id="plkeep">${kept ? 'Annuler la mise de côté' : 'Rien acheté, je mets de côté'}</button>`}</div>
+      <div class="plsec">Ton année</div>
+      <div class="plgrid">${months.map(k => { const x = spentIn(k), kp = P.kept.includes(k);
+        return `<button class="plm ${x ? 'done' : kp ? 'kept' : ''} ${k === m ? 'now' : ''}" data-m="${k}"><b>${esc(mName(k, {month:'short'}))}</b><span>${PTYPES[planType(k)].short}<br><em>${x ? eur(x) : kp ? 'De côté' : eur(planTarget(k))}</em></span></button>`; }).join('')}</div>
+      ${buys.length ? `<div class="plsec">Achats</div>${buys.map(b => `<button class="plrow" data-b="${b.id}"><span><b>${esc(b.label)}</b><small>${cap(esc(mName(b.m)))}, ${PTYPES[b.type]?.short || 'Autre'}</small></span><strong>${eur(b.amount)}</strong></button>`).join('')}` : ''}
+      <div class="plsec">Avant d’acheter</div>
+      <ol class="plrules"><li>Compare aux ventes conclues, jamais aux annonces.</li><li>Regarde le prix en PSA 9 avant d’acheter en loose.</li><li>Loose : Near Mint, photos recto verso. Au-delà de 200 €, préfère une gradée.</li><li>Fais grader seulement si une note de 9 couvre déjà les frais.</li><li>Évite les extensions sorties il y a moins d’un an.</li><li>Rien de bien ce mois-ci ? Mets de côté.</li><li>Garde les factures, et les cartes au moins 5 ans.</li></ol>
+      <div class="plsec">Repères de prix</div>
+      ${PLAN_REFS.map(r => `<a class="plrow" href="https://www.ebay.fr/sch/i.html?_nkw=${encodeURIComponent(r.q)}&LH_Sold=1&LH_Complete=1&_sop=13" target="_blank" rel="noopener"><span><b>${esc(r.n)}</b><small>${esc(r.s)}</small></span><strong>${eur(r.p)}</strong>${I.ext}</a>`).join('')}
+      <p class="plnote">Prix relevés fin décembre 2026 (ventes PSA 8 : mars à septembre 2026). Touche une ligne pour voir les ventes eBay récentes. Les cartes peuvent perdre de la valeur et se revendent lentement.</p>
+      <div class="plsec">Budget mensuel</div>
+      <div class="row"><input class="txt" id="plbud" inputmode="decimal" aria-label="Budget mensuel en euros" value="${bud}"><button class="btn ghost" id="plbok" style="flex:0 0 120px;height:50px">Modifier</button></div>
+      <p class="plnote">Le changement s’applique à partir de ${esc(mName(m, {month:'long'}))}.</p>`;
+    $('#plbuy', w).onclick = () => planBuyForm(null, m, draw);
+    const kb = $('#plkeep', w);
+    if (kb) kb.onclick = () => { P.kept = kept ? P.kept.filter(k => k !== m) : [...P.kept, m]; save(); draw(); if (!kept) toast('Mis de côté pour la suite'); };
+    $$('[data-m]', w).forEach(b => b.onclick = () => planBuyForm(null, b.dataset.m, draw));
+    $$('[data-b]', w).forEach(b => b.onclick = () => planBuyForm(P.buys.find(x => x.id === b.dataset.b), null, draw));
+    $('#plbok', w).onclick = () => { const v = num($('#plbud', w).value); if (!v) { toast('Entre un montant'); return; }
+      P.budgets = [...P.budgets.filter(b => b.from < m), {from:m, v}]; save(); draw(); toast(`Budget : ${eur(v)} par mois`); };
+  };
+  draw();
+}
+function planBuyForm(b, m, done){
+  const isNew = !b; m = b ? b.m : m; let type = b ? b.type : planType(m);
+  const w = openSheet(`<h3>${isNew ? 'Achat' : 'Modifier l’achat'}, ${esc(mName(m))}</h3>
+    <div class="field"><label for="pbl">Carte</label><input id="pbl" class="txt" maxlength="80" placeholder="Ex. Raichu holo Set de Base, PSA 8" value="${esc(b?.label || '')}"></div>
+    <div class="field"><span class="flabel">Type</span><div class="seg" id="pbt">${Object.entries(PTYPES).map(([k, t]) => `<button data-v="${k}" class="${k === type ? 'on' : ''}">${t.short}</button>`).join('')}</div></div>
+    <div class="prices" style="grid-template-columns:1fr"><div class="pbox"><label for="pba">Prix payé, frais compris</label><input id="pba" inputmode="decimal" placeholder="— €" value="${b?.amount ?? ''}"></div></div>
+    <div class="actions"><button class="btn" id="pbs">Enregistrer</button>${isNew ? '' : '<button class="btn danger" id="pbd">Supprimer</button>'}</div>`);
+  $$('#pbt button', w).forEach(x => x.onclick = () => { type = x.dataset.v; $$('#pbt button', w).forEach(y => y.classList.toggle('on', y === x)); });
+  $('#pbs', w).onclick = () => {
+    const amount = num($('#pba', w).value), label = $('#pbl', w).value.trim() || PTYPES[type].title;
+    if (!amount) { toast('Entre le prix payé'); $('#pba', w).focus(); return; }
+    if (isNew) S.plan.buys.push({id:uid(), m, label, type, amount, added:Date.now()}); else Object.assign(b, {label, type, amount});
+    S.plan.kept = S.plan.kept.filter(k => k !== m);
+    save(); closeSheet(w); done(); toast('Achat noté dans le plan');
+  };
+  const del = $('#pbd', w);
+  if (del) del.onclick = () => {
+    if (!del.classList.contains('armed')) { del.classList.add('armed'); del.textContent = 'Confirmer la suppression'; return; }
+    S.plan.buys = S.plan.buys.filter(x => x !== b); save(); closeSheet(w); done(); toast('Achat supprimé');
+  };
+}
+
 /* ---------- Réglages : sauvegarde ---------- */
 function openSettings(){
   const w = openSheet(`<h3>Réglages</h3>
@@ -1638,7 +1775,7 @@ function openSettings(){
   const r = $('#rst', w);
   r.onclick = () => {
     if (!r.classList.contains('armed')) { r.classList.add('armed'); r.textContent = 'Confirmer : tout effacer'; return; }
-    S = seed(); save(); closeSheet(w); renderAll();
+    S = seed(); fixState(); save(); closeSheet(w); renderAll();
   };
 }
 
