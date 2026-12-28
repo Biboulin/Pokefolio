@@ -307,39 +307,102 @@ body.in-binder .scrim,html[data-theme=dark] .scrim{opacity:0}
 .mediarow .btn{height:44px;font-size:14px;border-radius:13px}
 
 /* plan d'investissement */
+:root{--e1:#257de0;--e2:#f47230;--e3:#00b894;--e4:#f2a600;--e5:#ee7fac;--e6:#008a17;--e7:#6a4ce2;--e8:#ec4647}
+html[data-theme=dark]{--e1:#338ced;--e2:#e76624;--e3:#00a888;--e4:#d28e05;--e5:#e24d8b;--e6:#0aac23;--e7:#9887ef;--e8:#eb6263}
+.sheet [hidden],#plan [hidden]{display:none!important}
 .plcard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:18px;padding:16px;margin:-8px 0 26px;box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
 .plcard:active{transform:scale(.985)}
-.plcard .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:600;color:var(--muted)}
-.plcard .l2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:5px}
+.plcard .l1,.plcard .l2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plcard .l1{font-size:13px;font-weight:600;color:var(--muted)}
+.plcard .l2{margin:5px 0 12px}
 .plcard .l2 b{font-weight:600;font-size:16px}
 .plcard .l2 strong{font-family:var(--display);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.plhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sheet .plhead h3{margin:4px 0}
-.plnow{background:var(--field);border-radius:20px;padding:18px;margin-bottom:12px}
-.plnow small{font-size:13px;font-weight:600;color:var(--muted)}
-.plnow h4{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;margin:4px 0 8px;line-height:1.2}
-.plnow p{margin:0;font-size:15px;line-height:1.45}
-.plnums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
-.plnums span{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
-.plnums b{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
-.plnow .plnote{margin-top:12px;font-size:13.5px}
-.plsec{font-size:16px;font-weight:700;margin:28px 0 10px}
-.plgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.plm{position:relative;aspect-ratio:63/80;border-radius:9px;background:var(--field);padding:9px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;color:var(--muted);line-height:1.2;transition:transform .2s var(--spring)}
+#plan{background:var(--bg);z-index:12;padding-top:0;padding-bottom:calc(var(--sb) + 40px)}
+.plbar{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -20px 18px;padding:calc(var(--st) + 14px) 20px 10px}
+.plbar .top h1{flex:1;font-size:21px}
+.plbar .seg{margin-top:12px;background:var(--skel)}
+.plbar .seg button{font-size:13.5px}
+.pbx{background:var(--surface);border-radius:20px;padding:18px;box-shadow:0 0 0 1px var(--line);margin-bottom:14px}
+.pbx>.btn{margin-top:16px}
+.pmhead{display:flex;align-items:center;justify-content:space-between;margin:-4px -6px 8px}
+.pmhead b{font-size:16px;font-weight:600}
+.pmhead button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+.pmhead svg{width:20px;height:20px}.pmhead .nx svg{transform:rotate(180deg)}
+.pbig{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.02em;line-height:1.1}
+.pbig small{font-family:var(--body);font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0;margin-left:6px}
+.sbar2{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--skel);margin:14px 0 6px}
+.sbar2 i{display:block;height:100%;background:var(--ec);transition:width .5s var(--ease);flex:none}
+.sbar2.plan i{opacity:.35}
+.plcard .sbar2{height:8px;margin:0}
+.erow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.erow:last-child{border-bottom:0;padding-bottom:0}
+.edot{width:11px;height:11px;border-radius:4px;background:var(--ec);flex:none}
+.erow .g{flex:1;min-width:0}.erow .g b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erow small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.erow strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.erow strong .delta{display:block;font-size:12.5px}
+.erow .thumb{width:38px;flex:none;box-shadow:none}
+.neg{color:var(--down)}
+.plsec{font-size:17px;font-weight:700;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plsec button{font-size:14px;font-weight:600;color:var(--muted);padding:6px 0}
+.plgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.plm{position:relative;aspect-ratio:63/76;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--line);padding:9px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;color:var(--muted);line-height:1.25;transition:transform .2s var(--spring);overflow:hidden}
 .plm:active{transform:scale(.95)}
 .plm b{font-size:13.5px;color:var(--ink);font-weight:700;text-transform:capitalize}
+.plm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
 .plm em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
-.plm.now{box-shadow:0 0 0 2.5px var(--gold)}
 .plm.done{background:var(--ink);color:var(--on-ink)}.plm.done b{color:var(--on-ink)}
-.plm.kept{box-shadow:0 0 0 1.5px var(--up) inset}.plm.kept em{color:var(--up)}
-.plm.kept.now{box-shadow:0 0 0 1.5px var(--up) inset,0 0 0 2.5px var(--gold)}
-.plrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
-.plrow span{min-width:0}.plrow b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis}
-.plrow small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
-.plrow strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-a.plrow{color:inherit;text-decoration:none}a.plrow svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.plm.skip{opacity:.5}
+.plm.sel{box-shadow:0 0 0 2.5px var(--gold)}
+.ecard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:20px;padding:16px 18px;box-shadow:0 0 0 1px var(--line);margin-bottom:12px;transition:transform .2s var(--ease)}
+.ecard:active{transform:scale(.985)}
+.ecard .r{display:flex;align-items:center;gap:9px;font-size:15px}
+.ecard .r b{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecard .r span{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.ecard .bal{font-family:var(--display);font-weight:600;font-size:25px;margin:8px 0 2px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ecard p{margin:0;font-size:14px;color:var(--muted);line-height:1.4}
+.ecard p b{color:var(--ink);font-weight:600}
+.goal{height:8px;border-radius:4px;background:var(--skel);overflow:hidden;margin:10px 0 8px}
+.goal i{display:block;height:100%;background:var(--ec);border-radius:4px;transition:width .5s var(--ease)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.two .btn{height:48px;font-size:14.5px;border-radius:14px}
+#plan .btn.ghost{background:var(--skel)}
+.pbx .two{margin:16px 0 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.tiles span{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.tiles b{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
 .plrules{margin:0;padding-left:20px;font-size:15px;line-height:1.45}.plrules li{margin-bottom:9px}
-.plnote{font-size:13.5px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.plnote{font-size:13.5px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+a.erow{color:inherit;text-decoration:none}a.erow svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.pchart{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid var(--soft);margin-top:12px}
+.pchart button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-width:0;align-items:center;border-radius:6px 6px 0 0}
+.pchart button.on{background:var(--field)}
+.pchart i{display:block;width:100%;max-width:18px;background:var(--ec);flex:none}
+.pchart i:first-child{border-radius:4px 4px 0 0}
+.pxl{display:flex;gap:4px;font-size:11px;color:var(--muted);margin-top:5px}.pxl span{flex:1;text-align:center}
+.srow{padding:12px 0;border-bottom:1px solid var(--line)}
+.srow .r{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
+.srow .r span.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .r em{font-style:normal;font-size:13.5px;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.srow .r strong{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.lock{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:var(--placeholder)}
+.lock svg{width:17px;height:17px}.lock.on{background:var(--ink);color:var(--on-ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:none;margin:0;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ec) var(--p,0%),var(--skel) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(20,24,40,.12),0 3px 8px rgba(20,24,40,.3)}
+input[type=range]:disabled{opacity:.55}
+.arow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;font-weight:600}
+.arow .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .n small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.arow .txt{width:104px;height:44px;text-align:right;font-weight:600;flex:none}
+.arow .fill{font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px;background:var(--field)}
+.restline{font-size:14px;font-weight:600;color:var(--muted);margin:8px 0 18px}
+.restline.bad{color:var(--down)}
+.chip:disabled,.btn:disabled,.sw:disabled{opacity:.3}
+input[type=date].txt{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left}
+.sheet .plhead{display:flex;align-items:center;justify-content:space-between}
 
 /* wishlist */
 .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
@@ -409,6 +472,7 @@ a.plrow{color:inherit;text-decoration:none}a.plrow svg{width:16px;height:16px;fl
 <main id="graded" class="view" hidden></main>
 <main id="sealed" class="view" hidden></main>
 <main id="wish" class="view" hidden></main>
+<main id="plan" class="view" hidden></main>
 <section id="binder" class="bview" hidden></section>
 
 <nav class="tabbar" id="tabbar">
@@ -480,11 +544,33 @@ darkMQ.addEventListener?.('change', applyTheme);
 applyTheme();
 
 /* ---------- Store ---------- */
-const PLAN0 = () => ({start:'2027-01', budgets:[{from:'2027-01', v:400}], buys:[], kept:[]});
+const PLAN_ALT = {budget:400, split:{moderne:60, vintage:30, frais:10}, alt:{moderne:0, vintage:100, frais:0}};
+const PLAN0 = () => ({v:2, start:'2027-01', cfg:[{from:'2027-01', ...structuredClone(PLAN_ALT)}],
+  envs:[
+    {id:'vintage', name:'Wizards gradées', slot:1, goal:{label:'Holo Édition 1 FR, PSA 8 ou PCA 9', amount:520}},
+    {id:'moderne', name:'Modernes', slot:2, goal:{label:'Illustration rare, Pokémon très demandé', amount:240}},
+    {id:'frais', name:'Frais et gradation', slot:3, goal:null}],
+  deps:[], moves:[], buys:[], skip:[]});
 function fixPlan(){
-  const p = S.plan;
-  if (!p || typeof p !== 'object' || !/^\d{4}-\d{2}$/.test(p.start) || !Array.isArray(p.budgets) || !p.budgets.length) S.plan = PLAN0();
-  S.plan.buys = S.plan.buys || []; S.plan.kept = S.plan.kept || [];
+  const o = S.plan;
+  if (o && o.v === 2 && Array.isArray(o.envs) && o.envs.length && Array.isArray(o.cfg) && o.cfg.length) {
+    for (const k of ['deps', 'moves', 'buys', 'skip']) o[k] = o[k] || []; return;
+  }
+  const P = PLAN0();
+  // Reprise du premier plan (un budget, des achats, des mois mis de côté)
+  if (o && Array.isArray(o.budgets) && o.budgets.length) {
+    P.start = o.start || P.start;
+    P.cfg = o.budgets.map(b => ({from:b.from, ...structuredClone(PLAN_ALT), budget:b.v}));
+    const bud = m => o.budgets.reduce((v, b) => b.from <= m ? b.v : v, o.budgets[0].v);
+    const idx = m => +m.slice(0, 4) * 12 + +m.slice(5);
+    const r = n => Math.round(n * 100) / 100, buys = o.buys || [];
+    for (const m of new Set([...buys.map(b => b.m), ...(o.kept || [])])) {
+      const b = bud(m), odd = Math.abs(idx(m) - idx(P.start)) % 2;
+      P.deps.push({id:uid(), m, parts:odd ? {vintage:b} : {moderne:r(b * .6), vintage:r(b * .3), frais:r(b * .1)}, added:Date.now()});
+    }
+    P.buys = buys.map(b => ({id:b.id, date:b.m + '-01', label:b.label, t:null, kind:b.type === 'frais' ? 'frais' : b.type === 'vintage' ? 'graded' : 'loose', price:b.amount, fees:0, pay:{[P.envs.some(e => e.id === b.type) ? b.type : 'frais']:b.amount}, cur:null, ref:null, sold:null, added:b.added || Date.now()}));
+  }
+  S.plan = P;
 }
 const KEY = 'pokefolio.v1';
 function seed(){ return {v:1, binders:[{id:uid(), name:'Ma collection', color:'cobalt', kind:'collection', slots:[]}], wishlist:[], graded:[], sealed:[]}; }
@@ -1655,95 +1741,430 @@ function sealedForm(x){
 
 /* =====================================================================
    PLAN D'INVESTISSEMENT
-   Cycle de 2 mois. Mois « moderne » : 60 % pour une carte, 30 % gardés pour
-   le mois suivant, 10 % de réserve. Mois « vintage » : budget + 30 % gardés.
+   Le budget du mois est découpé entre des enveloppes. On y verse, on
+   transfère, on achète depuis une ou plusieurs enveloppes, on revend.
    ===================================================================== */
-const PTYPES = {
-  moderne:{short:'Moderne', title:'Une illustration rare moderne', txt:'En français, avec un Pokémon très demandé : Dracaufeu, Évoli et ses évolutions, Mew, Pikachu. En loose Near Mint, ou gradée si l’écart de prix est faible.'},
-  vintage:{short:'Wizards', title:'Une holo Wizards gradée', txt:'Édition 1 en français, notée PSA 8 ou PCA 9 : Set de Base, Jungle, Fossile ou Team Rocket.'},
-  frais:{short:'Frais', title:'Gradation, protections'},
-};
 const PLAN_REFS = [
   {n:'Holo Wizards FR, PSA 8', s:'Médiane de 23 ventes eBay. Un quart à 384 € ou moins', p:500, q:'pokemon wizards holo edition 1 psa 8 fr'},
   {n:'Dracaufeu-ex 199, 151', s:'En loose. En PSA 9 : environ 328 €', p:338, q:'dracaufeu ex 199/165 151 fr'},
   {n:'Dracaufeu-ex 234, Destinées de Paldea', s:'En loose', p:241, q:'dracaufeu ex 234 destinées de paldea fr'},
   {n:'Dracaufeu-ex 223, Flammes Obsidiennes', s:'En loose', p:74, q:'dracaufeu ex 223 flammes obsidiennes fr'},
 ];
-const mIdx = m => +m.slice(0, 4) * 12 + +m.slice(5) - 1;
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></svg>';
+const r2 = n => Math.round(n * 100) / 100;
+const eu = n => eur(r2(n));
+const inp = n => n == null || n === '' ? '' : String(r2(n)).replace('.', ',');
+const sum = a => r2(a.reduce((x, y) => x + (y || 0), 0));
+const mIdx = m => +m.slice(0, 4) * 12 + +m.slice(5, 7) - 1;
 const mKey = i => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`;
-const mName = (m, o={month:'long', year:'numeric'}) => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).toLocaleDateString('fr-FR', o);
+const mName = (m, o={month:'long', year:'numeric'}) => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleDateString('fr-FR', o);
 const cap = s => s[0].toUpperCase() + s.slice(1);
-const today = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
-const planNow = () => mKey(Math.max(today(), mIdx(S.plan.start)));
-const budgetAt = m => S.plan.budgets.reduce((v, b) => b.from <= m ? b.v : v, S.plan.budgets[0].v);
-const planType = m => (mIdx(m) - mIdx(S.plan.start)) % 2 ? 'vintage' : 'moderne';
-const planTarget = m => Math.round(planType(m) === 'moderne' ? budgetAt(m) * .6 : budgetAt(m) + budgetAt(mKey(mIdx(m) - 1)) * .3);
-const spentIn = m => S.plan.buys.filter(b => b.m === m).reduce((a, b) => a + b.amount, 0);
-function planPot(){
-  let t = 0; for (let i = mIdx(S.plan.start), e = mIdx(planNow()); i <= e; i++) t += budgetAt(mKey(i));
-  return t - S.plan.buys.reduce((a, b) => a + b.amount, 0);
+const curIdx = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+const isoDay = () => { const d = new Date(); return `${mKey(curIdx())}-${String(d.getDate()).padStart(2, '0')}`; };
+const dayTxt = s => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'});
+const planNow = () => mKey(Math.max(curIdx(), mIdx(S.plan.start)));
+const envs = () => S.plan.envs.filter(e => !e.off);
+const envById = id => S.plan.envs.find(e => e.id === id);
+const ec = e => `--ec:var(--e${e?.slot || 1})`;
+const cfgAt = m => S.plan.cfg.reduce((c, x) => x.from <= m ? x : c, S.plan.cfg[0]);
+const isAlt = m => Math.abs(mIdx(m) - mIdx(S.plan.start)) % 2 === 1;
+const splitAt = m => { const c = cfgAt(m); return c.alt && isAlt(m) ? c.alt : c.split; };
+/* Découpe un montant selon des pourcentages, sans perdre un centime */
+function cut(total, split){
+  const L = envs().map(e => ({id:e.id, p:split[e.id] || 0})).filter(x => x.p > 0), tp = L.reduce((a, x) => a + x.p, 0);
+  if (!tp) return {};
+  const u = total % 1 ? 100 : 1, T = Math.round(total * u);
+  L.forEach(x => { const v = T * x.p / tp; x.n = Math.floor(v); x.f = v - x.n; });
+  let left = T - L.reduce((a, x) => a + x.n, 0);
+  [...L].sort((a, b) => b.f - a.f).forEach(x => { if (left > 0) { x.n++; left--; } });
+  return Object.fromEntries(L.map(x => [x.id, x.n / u]));
 }
+const depsIn = m => S.plan.deps.filter(d => d.m === m);
+const depTot = d => sum(Object.values(d.parts));
+const paidIn = m => sum(depsIn(m).map(depTot));
+const costOf = b => r2(b.price + (b.fees || 0));
+const netSale = b => b.sold ? r2(b.sold.price - (b.sold.fees || 0)) : 0;
+function balOf(id){
+  const P = S.plan;
+  return r2(sum(P.deps.map(d => d.parts[id])) + sum(P.moves.map(x => x.to === id ? x.amount : x.from === id ? -x.amount : 0))
+    - sum(P.buys.map(b => b.pay[id])) + sum(P.buys.map(b => b.sold && b.sold.env === id ? netSale(b) : 0)));
+}
+const potOf = () => sum(S.plan.envs.map(e => balOf(e.id)));
+/* Mois où l'objectif d'une enveloppe est atteint : 0 = déjà, null = jamais à ce rythme */
+function etaOf(e){
+  if (!e.goal?.amount) return undefined;
+  let b = balOf(e.id); if (b >= e.goal.amount) return 0;
+  const s = mIdx(planNow());
+  for (let i = 0; i < 120; i++) {
+    const m = mKey(s + i), c = cfgAt(m);
+    if (!i && (paidIn(m) || S.plan.skip.includes(m))) continue;
+    b += cut(c.budget, splitAt(m))[e.id] || 0;
+    if (b >= e.goal.amount) return m;
+  }
+  return null;
+}
+function refOf(b){
+  if (!b.ref) return null;
+  if (b.ref.k === 'g') return S.graded.find(x => x.id === b.ref.id) || null;
+  for (const n of S.binders) { const x = n.slots.find(y => y && y.id === b.ref.id); if (x) return x; }
+  return null;
+}
+const curOf = b => { const x = refOf(b); return x ? x.cur ?? null : b.cur ?? null; };
+const barHtml = (parts, total, cls='') => { const T = Math.max(total, sum(Object.values(parts)), 1);
+  return `<div class="sbar2 ${cls}" aria-hidden="true">${S.plan.envs.filter(e => parts[e.id] > 0).map(e => `<i style="${ec(e)};width:calc(${parts[e.id] / T * 100}% - 1px)"></i>`).join('')}</div>`; };
+const mergeParts = L => L.reduce((o, d) => { for (const k in d.parts) o[k] = r2((o[k] || 0) + d.parts[k]); return o; }, {});
+
 function planCardHtml(){
-  const m = planNow(), before = today() < mIdx(S.plan.start), sp = spentIn(m), kept = S.plan.kept.includes(m);
+  const m = planNow(), paid = paidIn(m), bud = cfgAt(m).budget, ready = envs().filter(e => etaOf(e) === 0);
   return `<button class="plcard" id="planCard">
-    <span class="l1"><span>Plan d’investissement</span><span>${before ? 'Dès ' : ''}${esc(mName(m, {month:'long'}))}</span></span>
-    <span class="l2"><b>${sp ? 'Achat du mois noté' : kept ? 'Mis de côté ce mois-ci' : PTYPES[planType(m)].title}</b><strong>${eur(sp || planTarget(m))}</strong></span></button>`;
+    <span class="l1"><span>Investissement</span><span>${esc(cap(mName(m, {month:'long'})))}</span></span>
+    <span class="l2"><b>${ready.length ? `${esc(ready[0].name)} : objectif atteint` : paid ? `${eu(paid)} versés sur ${eu(bud)}` : `${eu(bud)} à verser`}</b><strong>${eu(potOf())}</strong></span>
+    ${paid ? barHtml(mergeParts(depsIn(m)), bud) : barHtml(cut(bud, splitAt(m)), bud, 'plan')}</button>`;
 }
+
+/* ---------- Écran ---------- */
+let plTab = 'mois', plM = null, plFilter = 'all', plBar = null;
 function openPlan(){
-  const w = openSheet(`<div class="plhead"><h3>Mon plan</h3><button class="icon-btn" id="plx" aria-label="Fermer">${I.x}</button></div><div class="results" id="plbody"></div>`, {full:true, onClose:renderHome});
-  $('#plx', w).onclick = () => closeSheet(w);
-  const draw = () => {
-    const P = S.plan, m = planNow(), ty = planType(m), T = PTYPES[ty], bud = budgetAt(m), pot = planPot(), kept = P.kept.includes(m), sp = spentIn(m);
-    const s0 = mIdx(P.start), base = s0 + Math.floor((mIdx(m) - s0) / 12) * 12;
-    const months = Array.from({length:12}, (_, i) => mKey(base + i));
-    const buys = [...P.buys].sort((a, b) => b.m.localeCompare(a.m) || b.added - a.added);
-    $('#plbody', w).innerHTML = `
-      <div class="plnow"><small>${cap(esc(mName(m)))}</small><h4>${T.title}</h4><p>${T.txt}</p>
-        <div class="plnums"><div><span>À viser</span><b>${eur(planTarget(m))}</b></div><div><span>Cagnotte</span><b>${eur(pot)}</b></div></div>
-        <p class="plnote">${ty === 'moderne' ? `Sur ${eur(bud)} : garde ${eur(Math.round(bud * .3))} pour la carte Wizards du mois prochain et ${eur(Math.round(bud * .1))} en réserve pour les frais.` : 'Ton budget du mois, plus ce que tu as gardé le mois dernier.'}</p></div>
-      <div class="actions"><button class="btn" id="plbuy">${I.plus}Noter un achat</button>
-        ${sp ? '' : `<button class="btn ghost" id="plkeep">${kept ? 'Annuler la mise de côté' : 'Rien acheté, je mets de côté'}</button>`}</div>
-      <div class="plsec">Ton année</div>
-      <div class="plgrid">${months.map(k => { const x = spentIn(k), kp = P.kept.includes(k);
-        return `<button class="plm ${x ? 'done' : kp ? 'kept' : ''} ${k === m ? 'now' : ''}" data-m="${k}"><b>${esc(mName(k, {month:'short'}))}</b><span>${PTYPES[planType(k)].short}<br><em>${x ? eur(x) : kp ? 'De côté' : eur(planTarget(k))}</em></span></button>`; }).join('')}</div>
-      ${buys.length ? `<div class="plsec">Achats</div>${buys.map(b => `<button class="plrow" data-b="${b.id}"><span><b>${esc(b.label)}</b><small>${cap(esc(mName(b.m)))}, ${PTYPES[b.type]?.short || 'Autre'}</small></span><strong>${eur(b.amount)}</strong></button>`).join('')}` : ''}
-      <div class="plsec">Avant d’acheter</div>
-      <ol class="plrules"><li>Compare aux ventes conclues, jamais aux annonces.</li><li>Regarde le prix en PSA 9 avant d’acheter en loose.</li><li>Loose : Near Mint, photos recto verso. Au-delà de 200 €, préfère une gradée.</li><li>Fais grader seulement si une note de 9 couvre déjà les frais.</li><li>Évite les extensions sorties il y a moins d’un an.</li><li>Rien de bien ce mois-ci ? Mets de côté.</li><li>Garde les factures, et les cartes au moins 5 ans.</li></ol>
-      <div class="plsec">Repères de prix</div>
-      ${PLAN_REFS.map(r => `<a class="plrow" href="https://www.ebay.fr/sch/i.html?_nkw=${encodeURIComponent(r.q)}&LH_Sold=1&LH_Complete=1&_sop=13" target="_blank" rel="noopener"><span><b>${esc(r.n)}</b><small>${esc(r.s)}</small></span><strong>${eur(r.p)}</strong>${I.ext}</a>`).join('')}
-      <p class="plnote">Prix relevés fin décembre 2026 (ventes PSA 8 : mars à septembre 2026). Touche une ligne pour voir les ventes eBay récentes. Les cartes peuvent perdre de la valeur et se revendent lentement.</p>
-      <div class="plsec">Budget mensuel</div>
-      <div class="row"><input class="txt" id="plbud" inputmode="decimal" aria-label="Budget mensuel en euros" value="${bud}"><button class="btn ghost" id="plbok" style="flex:0 0 120px;height:50px">Modifier</button></div>
-      <p class="plnote">Le changement s’applique à partir de ${esc(mName(m, {month:'long'}))}.</p>`;
-    $('#plbuy', w).onclick = () => planBuyForm(null, m, draw);
-    const kb = $('#plkeep', w);
-    if (kb) kb.onclick = () => { P.kept = kept ? P.kept.filter(k => k !== m) : [...P.kept, m]; save(); draw(); if (!kept) toast('Mis de côté pour la suite'); };
-    $$('[data-m]', w).forEach(b => b.onclick = () => planBuyForm(null, b.dataset.m, draw));
-    $$('[data-b]', w).forEach(b => b.onclick = () => planBuyForm(P.buys.find(x => x.id === b.dataset.b), null, draw));
-    $('#plbok', w).onclick = () => { const v = num($('#plbud', w).value); if (!v) { toast('Entre un montant'); return; }
-      P.budgets = [...P.budgets.filter(b => b.from < m), {from:m, v}]; save(); draw(); toast(`Budget : ${eur(v)} par mois`); };
-  };
-  draw();
+  plM = planNow(); $('#plan').hidden = false; $('#tabbar').classList.add('hide'); renderPlan(true);
+  if (!reduced) $('#plan').animate([{opacity:0, transform:'translateX(30px)'}, {opacity:1, transform:'none'}], {duration:320, easing:'cubic-bezier(.2,.8,.2,1)'});
 }
-function planBuyForm(b, m, done){
-  const isNew = !b; m = b ? b.m : m; let type = b ? b.type : planType(m);
-  const w = openSheet(`<h3>${isNew ? 'Achat' : 'Modifier l’achat'}, ${esc(mName(m))}</h3>
-    <div class="field"><label for="pbl">Carte</label><input id="pbl" class="txt" maxlength="80" placeholder="Ex. Raichu holo Set de Base, PSA 8" value="${esc(b?.label || '')}"></div>
-    <div class="field"><span class="flabel">Type</span><div class="seg" id="pbt">${Object.entries(PTYPES).map(([k, t]) => `<button data-v="${k}" class="${k === type ? 'on' : ''}">${t.short}</button>`).join('')}</div></div>
-    <div class="prices" style="grid-template-columns:1fr"><div class="pbox"><label for="pba">Prix payé, frais compris</label><input id="pba" inputmode="decimal" placeholder="— €" value="${b?.amount ?? ''}"></div></div>
-    <div class="actions"><button class="btn" id="pbs">Enregistrer</button>${isNew ? '' : '<button class="btn danger" id="pbd">Supprimer</button>'}</div>`);
-  $$('#pbt button', w).forEach(x => x.onclick = () => { type = x.dataset.v; $$('#pbt button', w).forEach(y => y.classList.toggle('on', y === x)); });
-  $('#pbs', w).onclick = () => {
-    const amount = num($('#pba', w).value), label = $('#pbl', w).value.trim() || PTYPES[type].title;
-    if (!amount) { toast('Entre le prix payé'); $('#pba', w).focus(); return; }
-    if (isNew) S.plan.buys.push({id:uid(), m, label, type, amount, added:Date.now()}); else Object.assign(b, {label, type, amount});
-    S.plan.kept = S.plan.kept.filter(k => k !== m);
-    save(); closeSheet(w); done(); toast('Achat noté dans le plan');
+function closePlan(){ $('#plan').hidden = true; $('#tabbar').classList.remove('hide'); renderAll(); }
+function renderPlan(top){
+  const v = $('#plan'), y = v.scrollTop;
+  v.innerHTML = `<div class="plbar"><div class="top"><button class="icon-btn" id="pback" aria-label="Retour">${I.back}</button><h1>Investissement</h1><button class="icon-btn" id="pinfo" aria-label="Règles et repères de prix">${INFO}</button></div>
+    <div class="seg" id="pltabs">${[['mois','Mois'],['env','Enveloppes'],['buys','Achats'],['bilan','Bilan']].map(([k, l]) => `<button data-k="${k}" class="${plTab === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    <div id="plbody">${{mois:planMonth, env:planEnvs, buys:planBuys, bilan:planStats}[plTab]()}</div>`;
+  v.scrollTop = top ? 0 : y;
+  const on = (sel, fn) => $$(sel, v).forEach(b => b.onclick = () => fn(b.dataset));
+  on('#pback', closePlan); on('#pinfo', planGuide);
+  on('#pltabs button', d => { plTab = d.k; renderPlan(true); });
+  on('[data-go]', d => { plM = mKey(mIdx(plM) + +d.go); renderPlan(); });
+  on('[data-m]', d => { plM = d.m; renderPlan(true); });
+  on('[data-dep]', d => depForm(S.plan.deps.find(x => x.id === d.dep)));
+  on('[data-pay]', () => depForm(null, plM));
+  on('[data-skip]', () => { const P = S.plan; P.skip = P.skip.includes(plM) ? P.skip.filter(x => x !== plM) : [...P.skip, plM]; save(); renderPlan(); });
+  on('[data-alloc]', allocForm); on('[data-move]', () => moveForm());
+  on('[data-env]', d => envForm(envById(d.env))); on('[data-newenv]', () => envForm());
+  on('[data-buyfor]', d => buyForm(null, {env:d.buyfor}));
+  on('[data-newbuy]', () => buyForm());
+  on('[data-buy]', d => buyForm(S.plan.buys.find(b => b.id === d.buy)));
+  on('[data-wish]', d => { const x = S.wishlist.find(y => y.id === d.wish); buyForm(null, {t:x.t, price:x.target, wish:x.id}); });
+  on('[data-f]', d => { plFilter = d.f; renderPlan(); });
+  on('[data-bar]', d => { plBar = d.bar; renderPlan(); });
+  on('[data-csv]', planCsv);
+}
+function planMonth(){
+  const m = plM, c = cfgAt(m), D = depsIn(m), paid = paidIn(m), parts = mergeParts(D), want = cut(c.budget, splitAt(m)), left = r2(c.budget - paid), skip = S.plan.skip.includes(m) && !paid;
+  const rows = S.plan.envs.filter(e => want[e.id] || parts[e.id]);
+  const ready = envs().filter(e => etaOf(e) === 0), next = envs().map(e => ({e, t:etaOf(e)})).filter(x => x.t).sort((a, b) => a.t.localeCompare(b.t))[0];
+  const max = Math.max(...envs().map(e => balOf(e.id))), wish = S.wishlist.filter(x => x.target && x.target <= max).slice(0, 4);
+  const s0 = mIdx(S.plan.start), base = s0 + Math.floor((mIdx(m) - s0) / 12) * 12;
+  return `<div class="pbx">
+      <div class="pmhead"><button data-go="-1" aria-label="Mois précédent">${I.back}</button><b>${esc(cap(mName(m)))}</b><button class="nx" data-go="1" aria-label="Mois suivant">${I.back}</button></div>
+      <div class="pbig">${eu(paid)}<small>${skip ? 'mois passé' : `versés sur ${eu(c.budget)}`}</small></div>
+      ${paid ? barHtml(parts, c.budget) : barHtml(want, c.budget, 'plan')}
+      ${rows.map(e => `<div class="erow"><i class="edot" style="${ec(e)}"></i><span class="g"><b>${esc(e.name)}</b></span><strong>${paid ? eu(parts[e.id] || 0) : eu(want[e.id])}${paid && want[e.id] ? `<small>prévu ${eu(want[e.id])}</small>` : ''}</strong></div>`).join('')}
+      ${skip ? '' : `<button class="btn ${left > 0 ? '' : 'ghost'}" data-pay>${left > 0 ? `${paid ? 'Compléter' : 'Verser'} ${eu(left)}` : 'Ajouter un versement'}</button>`}
+      ${paid ? '' : `<button class="btn ghost" data-skip style="margin-top:10px">${skip ? 'Reprendre ce mois' : 'Passer ce mois'}</button>`}
+    </div>
+    ${D.length ? `<div class="pbx" style="padding-top:8px;padding-bottom:12px">${D.map((d, i) => `<button class="erow" data-dep="${d.id}"><span class="g"><b>Versement ${i + 1}</b><small>${esc(Object.keys(d.parts).filter(k => d.parts[k]).map(k => envById(k)?.name).join(', '))}</small></span><strong>${eu(depTot(d))}</strong></button>`).join('')}</div>` : ''}
+    <div class="plsec">À acheter<button data-newbuy>Noter un achat</button></div>
+    ${ready.map(e => `<div class="pbx"><div class="erow" style="padding:0"><i class="edot" style="${ec(e)}"></i><span class="g"><b>${esc(e.goal.label || e.name)}</b><small>${eu(balOf(e.id))} disponibles pour ${eu(e.goal.amount)} visés</small></span></div><button class="btn" data-buyfor="${e.id}">J’ai trouvé la carte</button></div>`).join('')}
+    ${!ready.length ? `<div class="pbx"><p class="plnote" style="margin:0">${next ? `Prochain objectif : ${esc(next.e.goal.label || next.e.name)}, il manque ${eu(next.e.goal.amount - balOf(next.e.id))}. Atteint en ${esc(mName(next.t))} si tu suis le plan.` : 'Donne un objectif à une enveloppe pour savoir quand acheter.'}</p></div>` : ''}
+    ${wish.length ? `<div class="plsec">Wishlist à ta portée</div><div class="pbx" style="padding-top:8px;padding-bottom:14px">${wish.map(x => `<button class="erow" data-wish="${x.id}"><span class="thumb">${cardImgHtml(x.t)}</span><span class="g"><b>${esc(x.t.name)}</b><small>${esc(x.t.setName || '')} ${esc(numLabel(x.t))}</small></span><strong>${eu(x.target)}</strong></button>`).join('')}</div>` : ''}
+    <div class="plsec">Ton année</div>
+    <div class="plgrid">${Array.from({length:12}, (_, i) => mKey(base + i)).map(k => { const p = paidIn(k), sp = splitAt(k), sk = S.plan.skip.includes(k) && !p, e = envs().slice().sort((a, b) => (sp[b.id] || 0) - (sp[a.id] || 0))[0];
+      return `<button class="plm ${p ? 'done' : sk ? 'skip' : ''} ${k === m ? 'sel' : ''}" data-m="${k}"><b>${esc(mName(k, {month:'short'}))}</b><span>${sk ? 'Passé' : esc(e?.name || '')}<br><em>${sk ? '' : eu(p || cfgAt(k).budget)}</em></span></button>`; }).join('')}</div>`;
+}
+function planEnvs(){
+  const m = planNow(), c = cfgAt(m), sp = splitAt(m), arch = S.plan.moves.slice().sort((a, b) => b.added - a.added).slice(0, 5);
+  return `<div class="pbx"><div class="pbig">${eu(potOf())}<small>en cagnotte</small></div>${barHtml(Object.fromEntries(envs().map(e => [e.id, Math.max(0, balOf(e.id))])), 1)}
+      <div class="two"><button class="btn" data-alloc>Découper</button><button class="btn ghost" data-move ${envs().length < 2 ? 'disabled' : ''}>Transférer</button></div>
+      <p class="plnote">${eu(c.budget)} par mois${c.alt ? ', avec un découpage différent un mois sur deux' : ''}.</p></div>
+    ${envs().map(e => { const b = balOf(e.id), t = etaOf(e), g = e.goal;
+      return `<button class="ecard" data-env="${e.id}" style="${ec(e)}"><span class="r"><i class="edot"></i><b>${esc(e.name)}</b><span>${c.alt ? `${c.split[e.id] || 0} % / ${c.alt[e.id] || 0} %` : `${sp[e.id] || 0} %`}</span></span>
+        <div class="bal ${b < 0 ? 'neg' : ''}">${eu(b)}</div>
+        ${g?.amount ? `<div class="goal"><i style="width:${Math.max(0, Math.min(100, b / g.amount * 100))}%"></i></div><p><b>${esc(g.label || 'Objectif')}</b>, ${eu(g.amount)}<br>${t === 0 ? 'Objectif atteint, tu peux acheter.' : t ? `Il manque ${eu(g.amount - b)}. Atteint en ${esc(mName(t))}.` : 'Aucun versement prévu ici : ajuste le découpage.'}</p>` : '<p>Sans objectif</p>'}</button>`; }).join('')}
+    ${envs().length < 8 ? `<button class="btn ghost" data-newenv>${I.plus}Nouvelle enveloppe</button>` : ''}
+    ${arch.length ? `<div class="plsec">Derniers transferts</div><div class="pbx" style="padding-top:8px">${arch.map(x => `<div class="erow"><span class="g"><b>${esc(envById(x.from)?.name)} vers ${esc(envById(x.to)?.name)}</b><small>${new Date(x.added).toLocaleDateString('fr-FR')}</small></span><strong>${eu(x.amount)}</strong></div>`).join('')}</div>` : ''}`;
+}
+const buySub = b => [b.kind === 'graded' ? `${b.grader || ''} ${b.grade ? fmtGrade(b.grade) : ''}`.trim() || 'Gradée' : b.kind === 'frais' ? 'Frais' : 'Loose', dayTxt(b.date)].join(', ');
+function planBuys(){
+  const A = S.plan.buys, F = {all:() => true, held:b => !b.sold && b.kind !== 'frais', sold:b => b.sold, frais:b => b.kind === 'frais'};
+  const L = A.filter(F[plFilter]).sort((a, b) => b.date.localeCompare(a.date) || b.added - a.added);
+  if (!A.length) return `<div class="empty-state"><div class="ill"><span></span><span></span><span></span></div><b>Aucun achat pour l’instant</b>Note ta première carte : elle peut aller directement dans ta collection.<br><button class="btn" data-newbuy>${I.plus}Noter un achat</button></div>`;
+  return `<button class="btn" data-newbuy style="margin-bottom:14px">${I.plus}Noter un achat</button>
+    <div class="chips-wrap" style="margin-bottom:14px">${[['all','Tous'],['held','En main'],['sold','Vendus'],['frais','Frais']].map(([k, l]) => `<button class="chip ${plFilter === k ? 'on' : ''}" style="${plFilter === k ? '' : 'background:var(--skel)'}" data-f="${k}">${l} ${A.filter(F[k]).length}</button>`).join('')}</div>
+    ${L.length ? `<div class="pbx" style="padding-top:8px">${L.map(b => { const e = envById(Object.keys(b.pay)[0]);
+      return `<button class="erow" data-buy="${b.id}">${b.t ? `<span class="thumb">${cardImgHtml(b.t)}</span>` : `<i class="edot" style="${ec(e)}"></i>`}<span class="g"><b>${esc(b.label)}</b><small>${esc(buySub(b))}</small></span><strong>${eu(costOf(b))}${b.sold ? deltaHtml(costOf(b), netSale(b)) || '' : deltaHtml(costOf(b), curOf(b))}</strong></button>`; }).join('')}</div>` : '<p class="plnote">Rien dans cette catégorie.</p>'}`;
+}
+function planStats(){
+  const P = S.plan, C = P.buys.filter(b => b.kind !== 'frais'), held = C.filter(b => !b.sold), sold = C.filter(b => b.sold), fees = sum(P.buys.filter(b => b.kind === 'frais').map(costOf));
+  const dep = sum(P.deps.map(depTot)), spent = sum(P.buys.map(costOf)), val = sum(held.map(b => curOf(b) ?? costOf(b))), latent = r2(val - sum(held.map(costOf))), real = r2(sum(sold.map(netSale)) - sum(sold.map(costOf))), tot = r2(latent + real - fees), blind = held.filter(b => curOf(b) == null).length;
+  const sg = n => `<b class="${n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${eu(n)}</b>`;
+  const s0 = mIdx(P.start), base = s0 + Math.floor((mIdx(planNow()) - s0) / 12) * 12, M = Array.from({length:12}, (_, i) => mKey(base + i)), D = M.map(k => mergeParts(depsIn(k))), mx = Math.max(1, ...M.map(paidIn));
+  const sel = M.includes(plBar) ? plBar : planNow(), sp = D[M.indexOf(sel)] || {};
+  const el = M.filter(k => k <= planNow() && !P.skip.includes(k)), ok = el.filter(k => paidIn(k) > 0).length;
+  const used = P.envs.filter(e => D.some(d => d[e.id] > 0));
+  const by = P.envs.map(e => ({e, v:sum(P.deps.map(d => d.parts[e.id])), s:sum(P.buys.map(b => b.pay[e.id]))})).filter(x => x.v || x.s);
+  return `<div class="pbx"><div class="tiles"><div><span>Versé</span><b>${eu(dep)}</b></div><div><span>Dépensé</span><b>${eu(spent)}</b></div><div><span>En cagnotte</span><b>${eu(potOf())}</b></div><div><span>Valeur des cartes</span><b>${eu(val)}</b></div></div></div>
+    <div class="pbx"><div class="pbig ${tot < 0 ? 'neg' : ''}">${tot > 0 ? '+' : ''}${eu(tot)}<small>résultat, frais compris</small></div>
+      <div class="tiles" style="margin-top:16px;grid-template-columns:repeat(3,1fr)"><div><span>Non vendu</span>${sg(latent)}</div><div><span>Vendu</span>${sg(real)}</div><div><span>Frais</span>${sg(-fees)}</div></div>
+      ${blind ? `<p class="plnote">${blind} carte${blind > 1 ? 's' : ''} sans prix actuel, comptée${blind > 1 ? 's' : ''} à son prix d’achat.</p>`.replace('à son', blind > 1 ? 'à leur' : 'à son') : ''}</div>
+    <div class="plsec">Versements par mois</div>
+    <div class="pbx"><div class="erow" style="padding:0;border:0"><span class="g"><b>${esc(cap(mName(sel)))}</b><small>${esc(used.filter(e => sp[e.id]).map(e => `${e.name} ${eu(sp[e.id])}`).join(', ')) || 'Aucun versement'}</small></span><strong>${eu(paidIn(sel))}</strong></div>
+      <div class="pchart">${M.map((k, i) => `<button data-bar="${k}" class="${k === sel ? 'on' : ''}" aria-label="${esc(mName(k))} : ${eu(paidIn(k))}">${used.filter(e => D[i][e.id] > 0).map(e => `<i style="${ec(e)};height:calc(${D[i][e.id] / mx * 92}% - 2px)"></i>`).join('')}</button>`).join('')}</div>
+      <div class="pxl">${M.map(k => `<span>${esc(mName(k, {month:'narrow'}))}</span>`).join('')}</div>
+      ${used.length ? `<div class="legend">${used.map(e => `<span><i class="edot" style="${ec(e)}"></i>${esc(e.name)}</span>`).join('')}</div>` : ''}
+      <p class="plnote">${ok} mois versé${ok > 1 ? 's' : ''} sur ${el.length}.</p></div>
+    ${by.length ? `<div class="plsec">Par enveloppe</div><div class="pbx" style="padding-top:8px">${by.map(x => `<div class="erow"><i class="edot" style="${ec(x.e)}"></i><span class="g"><b>${esc(x.e.name)}</b><small>${eu(x.v)} versés, ${eu(x.s)} dépensés</small></span><strong class="${balOf(x.e.id) < 0 ? 'neg' : ''}">${eu(balOf(x.e.id))}</strong></div>`).join('')}</div>` : ''}
+    ${P.buys.length ? '<button class="btn ghost" data-csv>Exporter les achats (CSV)</button>' : ''}`;
+}
+function planCsv(){
+  const q = s => `"${String(s ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`, n = v => v == null ? '' : inp(v);
+  const L = [['Date','Carte','Type','Prix','Frais','Total','Enveloppes','Prix actuel','Vendu le','Prix de vente','Frais de vente'].map(q).join(';'),
+    ...S.plan.buys.slice().sort((a, b) => a.date.localeCompare(b.date)).map(b => [q(b.date), q(b.label), q(b.kind === 'graded' ? `${b.grader || ''} ${b.grade ?? ''}`.trim() || 'Gradée' : b.kind), n(b.price), n(b.fees), n(costOf(b)), q(Object.entries(b.pay).map(([k, v]) => `${envById(k)?.name} ${inp(v)}`).join(', ')), n(curOf(b)), q(b.sold?.date), n(b.sold?.price), n(b.sold?.fees)].join(';'))];
+  const a = Object.assign(document.createElement('a'), {href:URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], {type:'text/csv'})), download:`pokefolio-achats-${isoDay()}.csv`});
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function planGuide(){
+  openSheet(`<h3>Avant d’acheter</h3>
+    <ol class="plrules"><li>Compare aux ventes conclues, jamais aux annonces.</li><li>Regarde le prix en PSA 9 avant d’acheter en loose.</li><li>Loose : Near Mint, photos recto verso. Au-delà de 200 €, préfère une gradée.</li><li>Fais grader seulement si une note de 9 couvre déjà les frais.</li><li>Évite les extensions sorties il y a moins d’un an.</li><li>Garde les factures, et les cartes au moins 5 ans.</li></ol>
+    <h3 style="margin-top:24px">Repères de prix</h3>
+    ${PLAN_REFS.map(r => `<a class="erow" href="https://www.ebay.fr/sch/i.html?_nkw=${encodeURIComponent(r.q)}&LH_Sold=1&LH_Complete=1&_sop=13" target="_blank" rel="noopener"><span class="g"><b>${esc(r.n)}</b><small>${esc(r.s)}</small></span><strong>${eur(r.p)}</strong>${I.ext}</a>`).join('')}
+    <p class="plnote">Prix relevés fin décembre 2026 (ventes PSA 8 : mars à septembre 2026). Touche une ligne pour voir les ventes récentes. Les cartes peuvent perdre de la valeur et se revendent lentement.</p>`);
+}
+
+/* ---------- Formulaires ---------- */
+const armed = (b, txt, fn) => { if (b) b.onclick = () => { if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = txt; return; } fn(); }; };
+const planDone = (w, msg, t) => { save(); closeSheet(w); renderPlan(); toast(msg, t); };
+/* Lignes « enveloppe + montant » : la somme doit tomber juste */
+function partsEditor(box, list, parts, getTotal, onChange){
+  box.innerHTML = list.map(e => `<div class="arow"><i class="edot" style="${ec(e)}"></i><span class="n">${esc(e.name)}<small>${eu(balOf(e.id))} disponibles</small></span><button class="fill" data-fill="${e.id}" hidden></button><input class="txt" inputmode="decimal" data-part="${e.id}" aria-label="${esc(e.name)}, en euros" value="${inp(parts[e.id])}" placeholder="0"></div>`).join('') + '<div class="restline"></div>';
+  const upd = () => {
+    const rest = r2(getTotal() - sum(list.map(e => parts[e.id]))), l = $('.restline', box);
+    l.classList.toggle('bad', rest !== 0); l.textContent = rest > 0 ? `Il reste ${eu(rest)} à répartir` : rest < 0 ? `${eu(-rest)} de trop` : 'Tout est réparti';
+    $$('[data-fill]', box).forEach(b => { const n = r2((parts[b.dataset.fill] || 0) + rest); b.hidden = rest === 0 || n < 0; b.textContent = `${rest > 0 ? '+' : '−'}${eu(Math.abs(rest))}`; b.onclick = () => { parts[b.dataset.fill] = n; $(`[data-part="${b.dataset.fill}"]`, box).value = inp(n); upd(); }; });
+    onChange(rest === 0);
   };
-  const del = $('#pbd', w);
-  if (del) del.onclick = () => {
-    if (!del.classList.contains('armed')) { del.classList.add('armed'); del.textContent = 'Confirmer la suppression'; return; }
-    S.plan.buys = S.plan.buys.filter(x => x !== b); save(); closeSheet(w); done(); toast('Achat supprimé');
+  $$('[data-part]', box).forEach(i => i.oninput = () => { parts[i.dataset.part] = num(i.value) || 0; upd(); });
+  upd();
+}
+const cleanParts = p => Object.fromEntries(Object.entries(p).filter(([, v]) => v > 0));
+
+function depForm(d, m){
+  const isNew = !d; m = d ? d.m : m;
+  const left = r2(cfgAt(m).budget - paidIn(m)); let total = d ? depTot(d) : left > 0 ? left : cfgAt(m).budget, parts = d ? {...d.parts} : cut(total, splitAt(m));
+  const list = S.plan.envs.filter(e => !e.off || parts[e.id]);
+  const w = openSheet(`<h3>Versement, ${esc(mName(m))}</h3>
+    <div class="prices" style="grid-template-columns:1fr"><div class="pbox"><label for="dt">Montant</label><input id="dt" inputmode="decimal" value="${inp(total)}"></div></div>
+    <div class="chips-wrap" style="margin-bottom:10px"><button class="chip" data-c="plan">Selon mon plan</button><button class="chip" data-c="eq">Parts égales</button><button class="chip" data-c="goal">Vers les objectifs</button></div>
+    <div id="dp"></div>
+    <div class="actions"><button class="btn" id="ds">${isNew ? 'Verser' : 'Enregistrer'}</button>${isNew ? '' : '<button class="btn danger" id="dd">Supprimer ce versement</button>'}</div>`);
+  const draw = () => partsEditor($('#dp', w), list, parts, () => total, ok => $('#ds', w).disabled = !ok || !(total > 0));
+  const mode = k => {
+    if (k === 'eq') parts = cut(total, Object.fromEntries(envs().map(e => [e.id, 1])));
+    else if (k === 'goal') { // comble d'abord l'objectif le plus proche, le reste selon le plan
+      parts = {}; let r = total; const bal = e => balOf(e.id) - (d?.parts[e.id] || 0);
+      envs().filter(e => e.goal?.amount > bal(e)).sort((a, b) => (a.goal.amount - bal(a)) - (b.goal.amount - bal(b))).forEach(e => { const x = r2(Math.min(r, e.goal.amount - bal(e))); if (x > 0) { parts[e.id] = x; r = r2(r - x); } });
+      if (r > 0) { const c = cut(r, splitAt(m)); for (const k in c) parts[k] = r2((parts[k] || 0) + c[k]); }
+    } else parts = cut(total, splitAt(m));
+    draw();
+  };
+  $$('[data-c]', w).forEach(b => b.onclick = () => mode(b.dataset.c));
+  $('#dt', w).oninput = e => { const o = sum(Object.values(parts)), n = num(e.target.value) || 0; total = n; parts = cut(n, o ? parts : splitAt(m)); draw(); };
+  draw();
+  $('#ds', w).onclick = () => {
+    parts = cleanParts(parts);
+    if (isNew) { S.plan.deps.push({id:uid(), m, parts, added:Date.now()}); S.plan.skip = S.plan.skip.filter(x => x !== m); } else d.parts = parts;
+    planDone(w, isNew ? `${eu(total)} versés` : 'Versement modifié');
+  };
+  armed($('#dd', w), 'Confirmer la suppression', () => { S.plan.deps = S.plan.deps.filter(x => x !== d); planDone(w, 'Versement supprimé'); });
+}
+
+function allocForm(){
+  const m = planNow(), c = cfgAt(m), E = envs(), fill = s => Object.fromEntries(E.map(e => [e.id, s?.[e.id] || 0]));
+  let budget = c.budget, A = fill(c.split), B = c.alt ? fill(c.alt) : null, side = 0, locks = new Set();
+  const cur = () => side ? B : A, first = isAlt(m) ? 1 : 0;
+  const nm = i => mName(mKey(mIdx(S.plan.start) + i), {month:'long'});
+  const w = openSheet(`<h3>Découper mon budget</h3>
+    <div class="prices" style="grid-template-columns:1fr"><div class="pbox"><label for="ab">Budget mensuel</label><input id="ab" inputmode="decimal" value="${inp(budget)}"></div></div>
+    <div class="field"><span class="flabel">Rythme</span><div class="seg" id="ar"><button data-v="0">Pareil chaque mois</button><button data-v="1">Un mois sur deux</button></div></div>
+    <div class="field" id="asb"><div class="seg" id="as"><button data-v="0">${cap(nm(0))}, ${nm(2)}…</button><button data-v="1">${cap(nm(1))}, ${nm(3)}…</button></div></div>
+    <div id="abar"></div><div id="al"></div>
+    <div class="chips-wrap" style="margin:14px 0 6px"><button class="chip" id="aeq">Parts égales</button><button class="chip" id="anew" ${E.length > 7 ? 'disabled' : ''}>Nouvelle enveloppe</button></div>
+    <p class="plnote" style="margin-bottom:18px">Verrouille une enveloppe pour qu’elle ne bouge pas quand tu règles les autres. Les versements déjà faits ne changent pas.</p>
+    <button class="btn" id="aok">Appliquer dès ${esc(mName(m, {month:'long'}))}</button>`);
+  /* Le total reste à 100 : les enveloppes libres absorbent la différence */
+  const setPct = (id, v) => {
+    const s = cur(), free = E.filter(e => e.id !== id && !locks.has(e.id)), fixed = E.filter(e => e.id !== id && locks.has(e.id)).reduce((a, e) => a + s[e.id], 0);
+    if (!free.length) return;
+    v = Math.max(0, Math.min(v, 100 - fixed)); const rest = 100 - fixed - v, was = free.reduce((a, e) => a + s[e.id], 0);
+    const raw = free.map(e => ({id:e.id, x:was ? rest * s[e.id] / was : rest / free.length}));
+    raw.forEach(r => { r.n = Math.floor(r.x); r.f = r.x - r.n; }); let left = Math.round(rest - raw.reduce((a, r) => a + r.n, 0));
+    raw.slice().sort((a, b) => b.f - a.f).forEach(r => { if (left > 0) { r.n++; left--; } });
+    s[id] = v; raw.forEach(r => s[r.id] = r.n);
+  };
+  const paint = () => {
+    const s = cur(), eurs = cut(budget, s);
+    $$('#ar button', w).forEach(b => b.classList.toggle('on', !!+b.dataset.v === !!B)); $('#asb', w).hidden = !B; $$('#as button', w).forEach(b => b.classList.toggle('on', +b.dataset.v === side));
+    $('#abar', w).innerHTML = barHtml(s, 100);
+    E.forEach(e => { const r = $(`[data-r="${e.id}"]`, w), i = $('input', r); i.value = s[e.id]; i.style.setProperty('--p', s[e.id] + '%'); i.disabled = locks.has(e.id) || E.length < 2; $('strong', r).textContent = s[e.id] + ' %'; $('em', r).textContent = eu(eurs[e.id] || 0); $('.lock', r).classList.toggle('on', locks.has(e.id)); $('.lock', r).setAttribute('aria-pressed', locks.has(e.id)); });
+  };
+  $('#al', w).innerHTML = E.map(e => `<div class="srow" data-r="${e.id}" style="${ec(e)}"><div class="r"><i class="edot"></i><span class="n">${esc(e.name)}</span><em></em><strong></strong><button class="lock" aria-label="Verrouiller ${esc(e.name)}">${LOCK}</button></div><input type="range" min="0" max="100" step="1" aria-label="Part de ${esc(e.name)}"></div>`).join('');
+  E.forEach(e => { const r = $(`[data-r="${e.id}"]`, w); $('input', r).oninput = x => { setPct(e.id, +x.target.value); paint(); }; $('.lock', r).onclick = () => { locks.has(e.id) ? locks.delete(e.id) : locks.add(e.id); paint(); }; });
+  $$('#ar button', w).forEach(b => b.onclick = () => { if (+b.dataset.v) { B = B || {...A}; } else { if (side) A = B; B = null; side = 0; } paint(); });
+  $$('#as button', w).forEach(b => b.onclick = () => { side = +b.dataset.v; locks.clear(); paint(); });
+  $('#ab', w).oninput = e => { budget = num(e.target.value) || 0; paint(); };
+  $('#aeq', w).onclick = () => { const s = cur(), n = Math.floor(100 / E.length); E.forEach((e, i) => s[e.id] = n + (i < 100 - n * E.length ? 1 : 0)); locks.clear(); paint(); };
+  $('#anew', w).onclick = () => { closeSheet(w); envForm(); };
+  $('#aok', w).onclick = () => {
+    if (!budget) { toast('Entre un budget'); return; }
+    S.plan.cfg = [...S.plan.cfg.filter(x => x.from < m), {from:m, budget, split:A, ...(B ? {alt:B} : {})}]; planDone(w, 'Découpage enregistré');
+  };
+  if (B) side = first; paint();
+}
+
+function envForm(e){
+  const isNew = !e, used = new Set(envs().filter(x => x !== e).map(x => x.slot));
+  let slot = e?.slot || [1,2,3,4,5,6,7,8].find(i => !used.has(i));
+  const w = openSheet(`<h3>${isNew ? 'Nouvelle enveloppe' : 'Modifier l’enveloppe'}</h3>
+    <div class="field"><label for="en">Nom</label><input id="en" class="txt" maxlength="30" placeholder="Ex. Évolitions, Japonaises, gros coup" value="${esc(e?.name || '')}"></div>
+    <div class="field"><span class="flabel">Couleur</span><div class="swatches">${[1,2,3,4,5,6,7,8].map(i => `<button class="sw" data-s="${i}" style="--c:var(--e${i});width:32px;height:32px" aria-label="Couleur ${i}" ${used.has(i) ? 'disabled' : ''}></button>`).join('')}</div></div>
+    <div class="field"><label for="eg">Objectif</label><input id="eg" class="txt" maxlength="60" placeholder="Ex. Dracaufeu-ex 199 en PSA 9" value="${esc(e?.goal?.label || '')}"></div>
+    ${S.wishlist.length ? `<div class="dest" style="margin:-8px -20px 18px">${S.wishlist.slice(0, 20).map((x, i) => `<button class="chip" data-w="${i}">${esc(x.t.name)} ${esc(numLabel(x.t))}</button>`).join('')}</div>` : ''}
+    <div class="prices" style="grid-template-columns:1fr"><div class="pbox"><label for="ea">Montant visé</label><input id="ea" inputmode="decimal" placeholder="— €" value="${inp(e?.goal?.amount)}"></div></div>
+    <div class="actions"><button class="btn" id="es">${isNew ? 'Créer puis découper' : 'Enregistrer'}</button>
+      ${isNew ? '' : `<button class="btn ghost" id="eb">Acheter avec cette enveloppe</button>${envs().length > 1 ? '<button class="btn danger" id="ed">Supprimer l’enveloppe</button>' : ''}`}</div>`);
+  const sw = () => $$('.sw', w).forEach(b => b.classList.toggle('on', +b.dataset.s === slot)); sw();
+  $$('.sw', w).forEach(b => b.onclick = () => { slot = +b.dataset.s; sw(); });
+  $$('[data-w]', w).forEach(b => b.onclick = () => { const x = S.wishlist[+b.dataset.w]; $('#eg', w).value = `${x.t.name} ${numLabel(x.t)}`; if (x.target) $('#ea', w).value = inp(x.target); });
+  $('#es', w).onclick = () => {
+    const name = $('#en', w).value.trim(); if (!name) { toast('Donne un nom à l’enveloppe'); $('#en', w).focus(); return; }
+    const amount = num($('#ea', w).value), label = $('#eg', w).value.trim(), goal = amount ? {label, amount} : null;
+    if (isNew) S.plan.envs.push({id:uid(), name, slot, goal}); else Object.assign(e, {name, slot, goal});
+    planDone(w, isNew ? 'Enveloppe créée' : 'Enveloppe enregistrée'); if (isNew) setTimeout(allocForm, 450);
+  };
+  if (!isNew) $('#eb', w).onclick = () => { closeSheet(w); buyForm(null, {env:e.id}); };
+  const ed = $('#ed', w);
+  if (ed) { const to = envs().find(x => x !== e), b = balOf(e.id);
+    armed(ed, b ? `Confirmer : ${eu(b)} vont dans ${to.name}` : 'Confirmer la suppression', () => {
+      if (b > 0) S.plan.moves.push({id:uid(), from:e.id, to:to.id, amount:b, added:Date.now()}); else if (b < 0) S.plan.moves.push({id:uid(), from:to.id, to:e.id, amount:-b, added:Date.now()});
+      const m = planNow(), c = cfgAt(m), out = s => { if (!s) return s; const n = {...s}, v = n[e.id] || 0; delete n[e.id]; const k = Object.keys(n).filter(x => n[x] > 0 && !envById(x)?.off).sort((a, z) => n[z] - n[a])[0] || to.id; n[k] = (n[k] || 0) + v; return n; };
+      S.plan.cfg = [...S.plan.cfg.filter(x => x.from < m), {from:m, budget:c.budget, split:out(c.split), ...(c.alt ? {alt:out(c.alt)} : {})}];
+      e.off = true; planDone(w, 'Enveloppe supprimée');
+    }); ed.style.whiteSpace = 'normal'; }
+}
+
+function moveForm(){
+  let from = envs().slice().sort((a, b) => balOf(b.id) - balOf(a.id))[0].id, to = envs().find(e => e.id !== from).id;
+  const w = openSheet(`<h3>Transférer</h3><div class="field"><span class="flabel">Depuis</span><div class="chips-wrap" id="mf"></div></div><div class="field"><span class="flabel">Vers</span><div class="chips-wrap" id="mt"></div></div>
+    <div class="prices" style="grid-template-columns:1fr"><div class="pbox"><label for="ma">Montant</label><input id="ma" inputmode="decimal" placeholder="— €"></div></div><button class="btn" id="mk">Transférer</button>`);
+  const draw = () => [['#mf', from, 0], ['#mt', to, 1]].forEach(([s, v, k]) => {
+    $(s, w).innerHTML = envs().map(e => `<button class="chip ${e.id === v ? 'on' : ''}" style="--c:var(--e${e.slot})" data-v="${e.id}"><i></i>${esc(e.name)} ${eu(balOf(e.id))}</button>`).join('');
+    $$('.chip', $(s, w)).forEach(c => c.onclick = () => { const o = k ? to : from; if (k) { to = c.dataset.v; if (from === to) from = o; } else { from = c.dataset.v; if (from === to) to = o; } draw(); });
+  }); draw();
+  $('#mk', w).onclick = () => { const a = num($('#ma', w).value); if (!a) { toast('Entre un montant'); return; } if (a > balOf(from)) { toast(`Il n’y a que ${eu(balOf(from))}`); return; }
+    S.plan.moves.push({id:uid(), from, to, amount:r2(a), added:Date.now()}); planDone(w, `${eu(a)} transférés`); };
+}
+
+function buyForm(b, pre={}){
+  const isNew = !b, ref = b && refOf(b);
+  const d = b ? {...b, pay:{...b.pay}} : {t:pre.t || null, label:'', kind:pre.env === 'vintage' ? 'graded' : pre.env === 'frais' ? 'frais' : 'loose', grader:'PSA', grade:null, price:pre.price ?? null, fees:0, date:isoDay(), pay:{}, cur:null, ref:null, sold:null};
+  if (isNew) { const e = envById(pre.env) || envs().slice().sort((x, y) => balOf(y.id) - balOf(x.id))[0]; d.pay[e.id] = 0; }
+  let dest = S.binders.find(x => x.kind !== 'trade')?.id || S.binders[0]?.id || '', payOk = true, manual = !isNew;
+  const list = S.plan.envs.filter(e => !e.off || d.pay[e.id] != null);
+  const w = openSheet(`<h3>${isNew ? 'Nouvel achat' : esc(d.label)}</h3>
+    ${d.sold ? `<div class="pbox" style="margin-bottom:18px"><b>Vendue ${eu(d.sold.price)}</b> le ${esc(dayTxt(d.sold.date))} ${deltaHtml(costOf(d), netSale(d))}</div>` : ''}
+    <div class="field"><span class="flabel">Type</span><div class="seg" id="bk">${[['loose','Loose'],['graded','Gradée'],['frais','Frais']].map(([k, l]) => `<button data-v="${k}" ${ref ? 'disabled' : ''}>${l}</button>`).join('')}</div></div>
+    <div class="field" id="bcard"><span class="flabel">Carte</span><button class="cardpick" id="bp"></button></div>
+    <div class="field" id="blab"><label for="bl">Description</label><input id="bl" class="txt" maxlength="80" value="${esc(d.t ? '' : d.label)}"></div>
+    <div id="bgr"><div class="field"><span class="flabel">Société de gradation</span><div class="chips-wrap">${GRADERS.map(x => `<button class="chip" data-gr="${x.id}">${x.id}</button>`).join('')}</div></div><div class="field"><label for="bn">Note</label><input id="bn" class="txt" inputmode="decimal" placeholder="Ex. 8" value="${inp(d.grade)}"></div></div>
+    <div class="prices"><div class="pbox"><label for="bpr">Prix payé</label><input id="bpr" inputmode="decimal" placeholder="— €" value="${inp(d.price)}"></div><div class="pbox"><label for="bf">Port et frais</label><input id="bf" inputmode="decimal" placeholder="0 €" value="${inp(d.fees || null)}"></div></div>
+    <div class="prices" id="bcur" style="grid-template-columns:1fr"><div class="pbox"><label for="bc">Prix actuel, si tu le connais</label><input id="bc" inputmode="decimal" placeholder="— €" value="${inp(b ? curOf(b) : null)}"></div></div>
+    <div id="blinks"></div>
+    <div class="field"><label for="bd">Date d’achat</label><input id="bd" class="txt" type="date" value="${d.date}"></div>
+    <div class="field"><span class="flabel">Payé avec (une ou plusieurs enveloppes)</span><div class="chips-wrap" id="be"></div></div><div id="bpay"></div>
+    <div class="field" id="bdest"></div>
+    <div class="actions"><button class="btn" id="bs">${isNew ? 'Enregistrer l’achat' : 'Enregistrer'}</button>
+      ${isNew ? '' : `${d.kind !== 'frais' && !d.sold ? '<button class="btn ghost" id="bsell">Je l’ai vendue</button>' : ''}${d.sold ? '<button class="btn ghost" id="bun">Annuler la vente</button>' : ''}<button class="btn danger" id="bx">Supprimer l’achat</button>`}</div>`);
+  const total = () => r2((num($('#bpr', w).value) || 0) + (num($('#bf', w).value) || 0));
+  const auto = () => { const ids = Object.keys(d.pay); let r = total(); ids.forEach((k, i) => { const v = i === ids.length - 1 ? r : Math.min(r, Math.max(0, balOf(k) + (b?.pay[k] || 0))); d.pay[k] = r2(v); r = r2(r - v); }); };
+  const pay = () => {
+    const ids = Object.keys(d.pay); if (ids.length === 1 || !manual) auto();
+    $('#be', w).innerHTML = list.map(e => `<button class="chip ${d.pay[e.id] != null ? 'on' : ''}" style="--c:var(--e${e.slot})" data-e="${e.id}"><i></i>${esc(e.name)}</button>`).join('');
+    $$('[data-e]', w).forEach(c => c.onclick = () => { const k = c.dataset.e; if (d.pay[k] != null) { if (Object.keys(d.pay).length > 1) delete d.pay[k]; } else d.pay[k] = 0; manual = false; pay(); });
+    const box = $('#bpay', w); payOk = true;
+    if (ids.length > 1) partsEditor(box, list.filter(e => d.pay[e.id] != null), d.pay, total, ok => payOk = ok);
+    else { const k = ids[0], after = r2(balOf(k) + (b?.pay[k] || 0) - total()); box.innerHTML = `<div class="restline ${after < 0 ? 'bad' : ''}" style="margin-top:-8px">${after < 0 ? `Il manque ${eu(-after)} dans cette enveloppe. Ajoutes-en une autre pour compléter.` : `Il restera ${eu(after)} dans cette enveloppe`}</div>`; }
+  };
+  const draw = () => {
+    const k = d.kind, t = d.t;
+    $$('#bk button', w).forEach(x => x.classList.toggle('on', x.dataset.v === k));
+    $('#bcard', w).hidden = k === 'frais'; $('#blab', w).hidden = k !== 'frais' && !!t; $('#bgr', w).hidden = k !== 'graded'; $('#bcur', w).hidden = k === 'frais' || !!d.sold;
+    $('#bl', w).placeholder = k === 'frais' ? 'Ex. Gradation PCA, protections' : 'Ou écris son nom, ex. Raichu holo Set de Base';
+    $$('[data-gr]', w).forEach(x => x.classList.toggle('on', x.dataset.gr === d.grader));
+    $('#bp', w).innerHTML = t ? `<span class="thumb">${cardImgHtml(t)}</span><span><b>${esc(t.name)}</b><small>${esc(t.setName || '')} ${esc(numLabel(t))}</small></span>${ref ? '' : '<span class="go">Changer</span>'}` : `<span class="thumb"><div class="ph" style="font-size:9px">?</div></span><span><b>Choisir la carte</b><small>Pour la ranger dans ta collection</small></span><span class="go">Choisir</span>`;
+    $('#blinks', w).innerHTML = t && k !== 'frais' ? (k === 'graded' ? `<div class="check"><a href="https://www.ebay.fr/sch/i.html?_nkw=${encodeURIComponent(`${t.name} ${numLabel(t)} ${d.grader === 'Autre' ? '' : d.grader} ${d.grade ?? ''}`.trim())}&LH_Sold=1&LH_Complete=1&_sop=13" target="_blank" rel="noopener">eBay vendues ${I.ext}</a><a href="${priceLinks(t).cm}" target="_blank" rel="noopener">Cardmarket ${I.ext}</a></div>` : checkHtml(t)) : '';
+    const D = $('#bdest', w), show = t && k !== 'frais' && !ref && !d.sold; D.hidden = !show;
+    if (show) { const ops = k === 'graded' ? [['g', 'Mes gradées']] : S.binders.map(x => [x.id, x.name]); if (dest && !ops.some(o => o[0] === dest)) dest = ops[0]?.[0] || '';
+      D.innerHTML = `<span class="flabel">Ranger dans</span><div class="chips-wrap">${[...ops, ['', 'Ne pas ranger']].map(([v, l]) => `<button class="chip ${dest === v ? 'on' : ''}" data-ds="${v}">${esc(l)}</button>`).join('')}</div>`;
+      $$('[data-ds]', D).forEach(x => x.onclick = () => { dest = x.dataset.ds; draw(); }); }
+  };
+  $$('#bk button', w).forEach(x => x.onclick = () => { d.kind = x.dataset.v; const f = envById('frais'); if (isNew && d.kind === 'frais' && f && !f.off) { d.pay = {frais:0}; manual = false; pay(); } draw(); });
+  $$('[data-gr]', w).forEach(x => x.onclick = () => { d.grader = x.dataset.gr; draw(); });
+  $('#bn', w).oninput = e => { d.grade = num(e.target.value); draw(); };
+  $('#bp', w).onclick = () => { if (!ref) openSearch({pick:t => { d.t = t; draw(); enrich(t).then(() => w.isConnected && draw()); }}); };
+  ['#bpr', '#bf'].forEach(s => $(s, w).oninput = () => { manual = false; pay(); });
+  draw(); pay();
+  $('#bs', w).onclick = () => {
+    const price = num($('#bpr', w).value), txt = $('#bl', w).value.trim(), label = d.kind !== 'frais' && d.t ? `${d.t.name} ${numLabel(d.t)}` : txt || (d.kind === 'frais' ? 'Frais' : '');
+    if (!label) { toast('Choisis ou nomme la carte'); return; }
+    if (!price) { toast('Entre le prix payé'); $('#bpr', w).focus(); return; }
+    if (!payOk) { toast('Le paiement n’est pas entièrement réparti'); return; }
+    const cur = d.kind === 'frais' ? null : num($('#bc', w).value);
+    Object.assign(d, {label, price:r2(price), fees:r2(num($('#bf', w).value) || 0), date:$('#bd', w).value || d.date, cur, pay:cleanParts(d.pay)});
+    if (d.kind === 'frais') d.t = null;
+    const x = ref || null;
+    if (x) { x.buy = costOf(d); x.cur = cur; if (d.kind === 'graded') { x.grader = d.grader; x.grade = d.grade; } }
+    else if (d.t && !d.sold && dest) {
+      const id = uid();
+      if (d.kind === 'graded') { S.graded.unshift({id, t:d.t, name:'', grader:d.grader, grade:d.grade, cert:'', buy:costOf(d), cur, img:null, added:Date.now()}); d.ref = {k:'g', id}; }
+      else { const n = binderById(dest); let at = n.slots.findIndex(y => !y); if (at < 0) at = n.slots.length; n.slots[at] = {id, t:d.t, variant:'Normale', cond:'NM', qty:1, buy:costOf(d), cur, added:Date.now()}; d.ref = {k:'b', id}; }
+    }
+    if (isNew) { S.plan.buys.push({id:uid(), ...d, added:Date.now()}); if (pre.wish) S.wishlist = S.wishlist.filter(y => y.id !== pre.wish); } else Object.assign(b, d);
+    planDone(w, isNew ? (d.ref ? 'Achat noté et carte rangée' : 'Achat noté') : 'Achat enregistré', d.t);
+  };
+  if (isNew) return;
+  const sell = $('#bsell', w), un = $('#bun', w);
+  if (sell) sell.onclick = () => { closeSheet(w); sellForm(b); };
+  if (un) un.onclick = () => { b.sold = null; planDone(w, 'Vente annulée'); };
+  armed($('#bx', w), ref ? 'Confirmer (la carte reste dans ta collection)' : 'Confirmer la suppression', () => { S.plan.buys = S.plan.buys.filter(y => y !== b); planDone(w, 'Achat supprimé'); });
+}
+
+function sellForm(b){
+  const ref = refOf(b); let env = Object.keys(b.pay).find(k => !envById(k)?.off) || envs()[0].id, rm = true;
+  const w = openSheet(`<h3>Vendre ${esc(b.label)}</h3>
+    <div class="prices"><div class="pbox"><label for="vp">Prix de vente</label><input id="vp" inputmode="decimal" placeholder="— €" value="${inp(curOf(b))}"></div><div class="pbox"><label for="vf">Commission et port</label><input id="vf" inputmode="decimal" placeholder="0 €"></div></div>
+    <div class="gain" id="vg"></div>
+    <div class="field"><label for="vd">Date de vente</label><input id="vd" class="txt" type="date" value="${isoDay()}"></div>
+    <div class="field"><span class="flabel">Remettre l’argent dans</span><div class="chips-wrap" id="ve">${envs().map(e => `<button class="chip ${e.id === env ? 'on' : ''}" style="--c:var(--e${e.slot})" data-v="${e.id}"><i></i>${esc(e.name)}</button>`).join('')}</div></div>
+    ${ref ? '<div class="field"><span class="flabel">Dans ma collection</span><div class="seg" id="vr"><button class="on" data-v="1">Retirer la carte</button><button data-v="0">La garder</button></div></div>' : ''}
+    <button class="btn" id="vs">Enregistrer la vente</button>`);
+  const g = () => { const p = num($('#vp', w).value), n = r2((p || 0) - (num($('#vf', w).value) || 0)), x = r2(n - costOf(b)); $('#vg', w).innerHTML = p ? `<span>Résultat, payé ${eu(costOf(b))}</span><b class="${x < 0 ? 'neg' : ''}">${x > 0 ? '+' : ''}${eu(x)}</b>` : ''; };
+  $('#vp', w).oninput = $('#vf', w).oninput = g; g();
+  $$('#ve .chip', w).forEach(c => c.onclick = () => { env = c.dataset.v; $$('#ve .chip', w).forEach(x => x.classList.toggle('on', x === c)); });
+  $$('#vr button', w).forEach(c => c.onclick = () => { rm = c.dataset.v === '1'; $$('#vr button', w).forEach(x => x.classList.toggle('on', x === c)); });
+  $('#vs', w).onclick = () => {
+    const price = num($('#vp', w).value); if (!price) { toast('Entre le prix de vente'); return; }
+    b.cur = curOf(b); b.sold = {price:r2(price), fees:r2(num($('#vf', w).value) || 0), date:$('#vd', w).value || isoDay(), env};
+    if (ref && rm) {
+      if (b.ref.k === 'g') { dropMedia('g:' + ref.id); S.graded = S.graded.filter(x => x !== ref); }
+      else if (qtyOf(ref) > 1) ref.qty--; else S.binders.forEach(n => { const i = n.slots.indexOf(ref); if (i >= 0) n.slots[i] = null; });
+      b.ref = null;
+    }
+    planDone(w, `Vendue ${eu(price)}`, b.t);
   };
 }
 
